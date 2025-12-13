@@ -1,0 +1,78 @@
+# Macro Value Momentum Regime Model Backtest
+# Usage:
+#   quantfw run-experiment experiments/macro_value_momentum_regime.yaml
+
+experiment_id: "macro_value_momentum_regime"
+description: "Macro-aware value/momentum/quality model with regime overlay and options hedges"
+
+universe:
+  tickers_file: "config/value_momentum_extended_universe.txt"
+
+start_date: "2020-01-02"
+end_date: "2024-01-01"
+lookback_days: 126
+
+models:
+  - model_id: "macro_value_momentum_v1"
+    name: "Macro-Core"
+    parameters:
+      target_positions: 20
+      min_market_cap: 2000000000
+      min_dollar_volume: 4000000
+      max_volatility: 0.85
+      min_roe: 0.08
+      min_profit_margin: 0.04
+      max_debt_to_equity: 12.0
+      momentum_6m_min: -0.05
+      momentum_3m_min: -0.15
+      position_weight_cap: 0.11
+  - model_id: "macro_value_momentum_v1"
+    name: "Macro-Defensive"
+    parameters:
+      target_positions: 18
+      min_market_cap: 1500000000
+      min_dollar_volume: 3500000
+      max_volatility: 0.75
+      min_roe: 0.07
+      min_profit_margin: 0.03
+      max_debt_to_equity: 10.0
+      momentum_6m_min: 0.00
+      momentum_3m_min: -0.05
+      position_weight_cap: 0.10
+  - model_id: "macro_value_momentum_v1"
+    name: "Macro-Growth"
+    parameters:
+      target_positions: 22
+      min_market_cap: 1000000000
+      min_dollar_volume: 3000000
+      max_volatility: 1.10
+      min_roe: 0.06
+      min_profit_margin: 0.02
+      max_debt_to_equity: 15.0
+      momentum_6m_min: -0.12
+      momentum_3m_min: -0.20
+      position_weight_cap: 0.12
+
+benchmarks:
+  - type: "buy_and_hold"
+    ticker: "AAPL"
+    name: "Buy & Hold AAPL"
+  - type: "buy_and_hold"
+    ticker: "NVDA"
+    name: "Buy & Hold NVDA"
+  - type: "equal_weight"
+    name: "Equal Weight Universe"
+
+initial_capital: 1000000
+transaction_cost_bps: 5
+slippage_bps: 2
+
+metrics:
+  - total_return
+  - cagr
+  - sharpe
+  - volatility
+  - max_drawdown
+  - hit_rate
+
+output_dir: "experiments/macro_value_momentum_regime"
