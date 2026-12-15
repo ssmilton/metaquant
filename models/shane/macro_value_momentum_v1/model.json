@@ -1,0 +1,17 @@
+{
+  "model_id": "macro_value_momentum_v1",
+  "version": "1.0.0",
+  "description": "Macro-aware multi-factor equity model that blends value, quality, and momentum screens with a macro regime overlay built from FRED unemployment, CPI, and yield curve data. Includes covered-call and protective-put overlays along with defensive sector tilts in high-risk regimes.",
+  "author": "shane",
+  "runtime": "host",
+  "platform": "any",
+  "entrypoint": "python run_model.py",
+  "dependencies": {
+    "python": ">=3.11",
+    "requirements_file": "requirements.txt"
+  },
+  "input_types": ["prices", "fundamentals", "options", "market_features"],
+  "output_type": "signals",
+  "tags": ["macro", "value", "momentum", "quality", "options-overlay", "multi-factor"]
+}
+
